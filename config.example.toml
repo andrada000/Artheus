@@ -1,0 +1,31 @@
+# Configuración del tracker de ricardo.ch
+# Copia este archivo a config.toml y ajústalo a tu gusto.
+
+[search]
+max_price_chf = 600        # precio máximo en CHF
+min_ram_gb = 16            # RAM mínima
+min_storage_gb = 500       # almacenamiento mínimo (GB)
+
+laptop_min_ram_gen = 4     # portátiles: mínimo DDR4
+desktop_min_ram_gen = 4    # PC: rechaza algo más viejo que DDR4
+desktop_preferred_ram_gen = 5  # PC: lo ideal es DDR5 (suma puntos)
+
+# CPUs aceptadas: Intel Core i7/i9 (y Ultra 7/9) o AMD Ryzen 7/9.
+acceptable_cpu_tiers = ["intel_i7", "intel_i9", "intel_ultra7", "intel_ultra9", "ryzen7", "ryzen9"]
+
+# strict = true  -> descarta anuncios a los que les falte alguna spec.
+strict = false
+
+state_path = "state.json"  # dónde recordar los anuncios ya vistos
+
+# Cada bloque es una búsqueda en ricardo.ch.
+# device_type debe ser "laptop" o "desktop".
+[[queries]]
+name = "portatiles"
+terms = ["laptop", "notebook"]
+device_type = "laptop"
+
+[[queries]]
+name = "pcs"
+terms = ["pc gaming", "desktop computer"]
+device_type = "desktop"
